@@ -1,3 +1,9 @@
 # Personal watchlist of specific listings followed for price drops and removals.
-# Managed automatically via Discord replies (`watch`, `watch 185k note`, `unwatch`)
+# Managed automatically via Discord replies (`watch`, `watch 185000 note`, `unwatch`)
 # or edited manually in GitHub.
+
+[[watchlist]]
+url = "https://www.imot.bg/obiava-1b179355524827588-prodava-dvustaen-apartament-grad-sofiya-dianabad"
+adapter = "imot_bg"
+note = "this"
+enabled = true
