@@ -57,6 +57,8 @@ def infer_adapter(url: str, embed_footer: str = "") -> str:
     lower = url.lower()
     if "imot.bg" in lower:
         return "imot_bg"
+    if "homes.bg" in lower:
+        return "homes_bg"
     return "json_ld"
 
 

@@ -11,3 +11,13 @@ max_price = 220000
 min_area_sqm = 65
 keywords_include = []
 keywords_exclude = ["гараж", "паркомясто", "парцел"]
+
+[[searches]]
+name = "Sofia Selected Neighborhoods 2-3BR Brick Furnished (>=50m², <=250k) — homes.bg"
+url = "https://www.homes.bg/?apartmentType[]=2&apartmentType[]=3&areaFrom=50&areaTo=&buildingTechnologies[]=1&currencyId=1&filterOrderBy=0&finished=1&furnitures[]=1&furnitures[]=2&locationId=1&neighbourhoods[]=470&neighbourhoods[]=466&neighbourhoods[]=468&neighbourhoods[]=474&neighbourhoods[]=469&neighbourhoods[]=412&neighbourhoods[]=526&neighbourhoods[]=423&neighbourhoods[]=447&neighbourhoods[]=467&neighbourhoods[]=527&neighbourhoods[]=403&neighbourhoods[]=424&priceFrom=&priceTo=250000&typeId=ApartmentSell"
+adapter = "homes_bg"
+enabled = true
+max_price = 250000
+min_area_sqm = 50
+keywords_include = []
+keywords_exclude = ["гараж", "паркомясто", "парцел"]

@@ -283,5 +283,53 @@ class TestDiscordReplyWatchlistSync(unittest.TestCase):
             self.assertEqual(load_watchlist(wl_path), [])
 
 
+class TestHomesBgScraper(unittest.TestCase):
+    def setUp(self) -> None:
+        self.scraper = get_adapter("homes_bg")
+
+    def test_parse_homes_search_fixture(self) -> None:
+        html = (FIXTURES / "homes_bg_search.html").read_text(encoding="utf-8")
+        listings = self.scraper.parse_search(html, base_url="https://www.homes.bg/")
+        # Should parse the 2 active listings and skip the status=0 inactive one
+        self.assertEqual(len(listings), 2)
+
+        first = listings[0]
+        self.assertEqual(first.external_id, "as1716631")
+        self.assertEqual(first.source, "homes_bg")
+        self.assertEqual(first.price, 219900.0)
+        self.assertEqual(first.currency, "EUR")
+        self.assertEqual(first.area_sqm, 73.0)
+        self.assertEqual(first.rooms, 2.0)
+        self.assertEqual(first.location, "жк. Младост 4, София")
+        self.assertEqual(
+            first.url,
+            "https://www.homes.bg/offer/apartament-za-prodazhba/dvustaen-73m2-sofiya-zhk.-mladost-4/as1716631",
+        )
+        self.assertEqual(first.image_url, "https://g1.homes.bg/2026-12-17_2/122153930b.jpg")
+
+        second = listings[1]
+        self.assertEqual(second.external_id, "as1706822")
+        self.assertEqual(second.rooms, 3.0)
+        self.assertEqual(second.area_sqm, 92.0)
+
+    def test_parse_homes_listing_detail_fixture(self) -> None:
+        html = (FIXTURES / "homes_bg_listing.html").read_text(encoding="utf-8")
+        url = "https://www.homes.bg/offer/apartament-za-prodazhba/dvustaen-73m2-sofiya-zhk.-mladost-4/as1716631"
+        listing = self.scraper.parse_listing(html, url=url)
+        self.assertIsNotNone(listing)
+        assert listing is not None
+        self.assertEqual(listing.external_id, "as1716631")
+        self.assertEqual(listing.price, 219900.0)
+        self.assertEqual(listing.area_sqm, 73.0)
+        self.assertEqual(listing.rooms, 2.0)
+        self.assertEqual(listing.location, "жк. Младост 4, София")
+        self.assertEqual(listing.image_url, "https://g1.homes.bg/2026-12-17_2/122153930o.jpg")
+
+    def test_inactive_homes_listing_returns_none(self) -> None:
+        html = (FIXTURES / "homes_bg_listing.html").read_text(encoding="utf-8").replace('"status": 1', '"status": 0')
+        result = self.scraper.parse_listing(html, url="https://www.homes.bg/offer/x/as1716631")
+        self.assertIsNone(result)
+
+
 if __name__ == "__main__":
     unittest.main()
