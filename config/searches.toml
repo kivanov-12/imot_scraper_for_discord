@@ -1,0 +1,13 @@
+# Saved discovery searches on imot.bg.
+# Tip: Apply your exact filters (neighborhoods, rooms, price, "Най-нови" sort) on
+# imot.bg in your browser, copy the resulting search URL, and paste it below.
+
+[[searches]]
+name = "Sofia Selected Neighborhoods 2-3BR Brick 1997-2023 (>=65m², <=220k)"
+url = "https://www.imot.bg/obiavi/prodazhbi/grad-sofiya/geo-milev/dvustaen/tuhla/ot-1997/do-2023?type_home=3~&kv_min=65&price_max=220000&floor_from=1&floor_to=999&raioni=15~19~21~22~23~32~44~45~46~47~49~57~72~81~85~132~147~6101~&sort=3&ybuild_type=1~"
+adapter = "imot_bg"
+enabled = true
+max_price = 220000
+min_area_sqm = 65
+keywords_include = []
+keywords_exclude = ["гараж", "паркомясто", "парцел"]

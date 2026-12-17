@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.venv/
+venv/
+
+# Secrets
+.env
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Note: data/sniper.db is intentionally tracked by Git so GitHub Actions
+# persists listing history between runs without an external database.
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/demo.db
