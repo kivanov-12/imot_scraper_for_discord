@@ -2,8 +2,9 @@ name: Listing Sniper
 
 on:
   schedule:
-    # Every 30 minutes between 06:00 and 21:59 UTC
-    - cron: "*/30 6-21 * * *"
+    # Every 30 minutes at off-peak minutes (:17 and :47) between 06:00 and 21:59 UTC
+    # (avoids GitHub Actions :00/:30 top-of-hour queue drops)
+    - cron: "17,47 6-21 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -72,7 +73,7 @@ jobs:
           if [ -f data/sniper.db ]; then git add data/sniper.db; fi
           if [ -f config/watchlist.toml ]; then git add config/watchlist.toml; fi
           if ! git diff --staged --quiet; then
-            git commit -m "chore(state): update listings and watchlist [skip ci]"
+            git commit -m "chore(state): update listings and watchlist"
             git pull --rebase -X theirs origin main
             git push
           fi

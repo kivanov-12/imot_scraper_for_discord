@@ -171,9 +171,9 @@ class DiscordNotifier:
         dry_run: bool = False,
         delay_seconds: float = 0.5,
     ) -> None:
-        self.discovery_webhook = discovery_webhook or ""
-        self.watchlist_webhook = watchlist_webhook or discovery_webhook or ""
-        self.health_webhook = health_webhook or ""
+        self.discovery_webhook = (discovery_webhook or "").strip()
+        self.watchlist_webhook = (watchlist_webhook or discovery_webhook or "").strip()
+        self.health_webhook = (health_webhook or "").strip()
         self.dry_run = dry_run
         self.delay_seconds = delay_seconds
 
