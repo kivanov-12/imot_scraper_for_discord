@@ -7,3 +7,9 @@ url = "https://www.imot.bg/obiava-1b179355524827588-prodava-dvustaen-apartament-
 adapter = "imot_bg"
 note = "this"
 enabled = true
+
+[[watchlist]]
+url = "https://www.homes.bg/offer/apartament-za-prodazhba/dvustaen-80m2-sofiya-zhk.-mladost-4/as1706111"
+adapter = "homes_bg"
+note = "this"
+enabled = true
